@@ -269,6 +269,101 @@ export const CASES = [
       "This sabotage delays Christmas; it doesn't cancel it. Who benefits from a delay?",
     ],
   },
+  {
+    id: "carol-catastrophe",
+    title: "Case 4 · The Carol Catastrophe",
+    brief:
+      "Four o'clock, final rehearsal. In one hour the village carol concert begins — but the handbells clash in the wrong order and the finale song sheets sing the wrong verses. Nothing is stolen, nothing is broken. Someone quietly rearranged the music. Three people were alone with the bells and the sheets.",
+    culprit: "pip",
+    suspects: [
+      {
+        id: "pip",
+        name: "Pip",
+        role: "the toy-making elf",
+        alibi:
+          "Pip says: \"I tuned the handbells at four, alone, the way I always do. I touched nothing but the tuning screws. The labels? Ancient. Nobody has touched those labels in years.\"",
+        facts: [
+          { keys: ["bells", "tune", "tuning", "labels"], text: "Pip: \"Handbells are tuned by ear, detective. Mine is the best ear in the village. If they clash now, someone fiddled after me.\"" },
+          { keys: ["sheets", "music", "verses", "finale"], text: "Pip: \"Song sheets? I never go near the choir stand. Paperwork is Frosty's department — he conducts, he files.\"" },
+          { keys: ["carol", "song", "wrote", "compose"], text: "Pip: \"Everyone knows I wrote a carol this year. 'The Elf Who Saved Christmas.' The committee put it on reserve. Reserve! Behind a song about a figgy pudding.\"" },
+          { keys: ["ink", "green", "cuff", "hands"], text: "Pip: \"Green ink? Toy paint. I paint toy soldiers green every day. It gets everywhere. Ask my sleeves.\"" },
+          { keys: ["rudy", "frosty", "alone", "when"], text: "Pip: \"Timeline? Rudy carried the bell case in at half past three. I tuned at four. Frosty rehearsed the choir at twenty past. Raven found the mess at half past four.\"" },
+        ],
+      },
+      {
+        id: "rudy",
+        name: "Rudy",
+        role: "the young reindeer",
+        alibi:
+          "Rudy says: \"I carried the bell case in from the stable at half past three — on my back, carefully — then went to polish my harness. Bells are heavy. So is my conscience, apparently.\"",
+        facts: [
+          { keys: ["case", "carry", "bells", "stable"], text: "Rudy: \"The bells rang true when I set the case down. I bumped the table and they chimed in order, low to high. Pretty, actually.\"" },
+          { keys: ["pip", "humming", "tune"], text: "Rudy: \"While Pip tuned, he kept humming a tune I didn't know. Catchy. He stopped every time he noticed me listening.\"" },
+          { keys: ["sheets", "music", "read"], text: "Rudy: \"Reindeer don't read sheet music, detective. We sing by heart and by ear. Mostly by ear.\"" },
+          { keys: ["labels", "paper", "hooves"], text: "Rudy: \"Hooves again. I cannot peel a label, stick a label, or write on a label. I can barely hold a carrot — we've been through this.\"" },
+          { keys: ["frosty", "conduct", "choir"], text: "Rudy: \"Frosty started rehearsal at twenty past four and the first chord was a car crash. He looked betrayed by his own stick arms.\"" },
+        ],
+      },
+      {
+        id: "frosty",
+        name: "Frosty",
+        role: "the snowman",
+        alibi:
+          "Frosty says: \"I arrived at twenty past four to conduct the final rehearsal. The bells were perfect at the last rehearsal, detective. Perfect. Someone has been at my music.\"",
+        facts: [
+          { keys: ["rehearsal", "conduct", "choir", "when"], text: "Frosty: \"Twenty past four, first downbeat — and the bells answered in the wrong order while the choir sang verse three over verse one. Chaos. Festive chaos.\"" },
+          { keys: ["labels", "bells", "order"], text: "Frosty: \"The bells themselves are undamaged. But two labels sit crooked, and the paper looks... fresh. Old labels yellow. These have not yellowed.\"" },
+          { keys: ["sheets", "verses", "pages"], text: "Frosty: \"The finale sheets are reordered and the page numbers rewritten — in green ink. My ink is blue. A conductor has standards.\"" },
+          { keys: ["pip", "reserve", "carol", "committee"], text: "Frosty: \"The programme lists a reserve carol: if the finale cannot be performed, the reserve takes its place. The reserve is Pip's. He has mentioned this. Often.\"" },
+          { keys: ["ink", "green", "cuff", "saw"], text: "Frosty: \"When Pip handed me the baton, there was green ink on his cuff. I notice these things. Carrot nose, remember — smell and detail are my whole life.\"" },
+        ],
+      },
+    ],
+    locations: [
+      {
+        id: "bells",
+        name: "the handbell table",
+        keys: ["bells", "handbells", "bell table"],
+        clue:
+          "The handbells are undamaged and perfectly tuned — but two note labels have been swapped, and their paper is fresh and white against the yellowed rest. The glue is still tacky.",
+      },
+      {
+        id: "sheets",
+        name: "the choir stand",
+        keys: ["sheets", "choir stand", "song sheets"],
+        clue:
+          "The finale song sheets are shuffled into the wrong verse order. The page numbers have been rewritten by hand — small, neat figures in green ink.",
+      },
+      {
+        id: "organ",
+        name: "the organ loft",
+        keys: ["organ", "loft", "pitch"],
+        clue:
+          "The organ is in tune and the pitch pipe sounds true. The instruments are innocent — only the labels and the pages were touched.",
+      },
+      {
+        id: "desk",
+        name: "the workshop desk",
+        keys: ["desk", "workshop desk", "draft"],
+        clue:
+          "On Pip's workshop desk: a draft score titled 'The Elf Who Saved Christmas', spare blank bell labels, and a pot of green ink — the same green as the rewritten page numbers.",
+      },
+      {
+        id: "programme",
+        name: "the concert programme",
+        keys: ["programme", "program", "noticeboard"],
+        clue:
+          "The printed programme: if the finale cannot be performed, the reserve carol takes its place. Reserve carol: 'The Elf Who Saved Christmas' — words and music by Pip.",
+      },
+    ],
+    solution:
+      "Pip rearranged the music. Alone with the bells at four, he swapped two fresh labels so the handbells would clash, then shuffled the finale sheets and rewrote the page numbers in his green ink. If the finale collapsed, the programme's reserve carol — his own 'The Elf Who Saved Christmas' — would take its place. Rudy's hooves can't peel labels, Frosty's ink is blue, and the bells rang true when Rudy delivered them. Raven's verdict: the concert performed both carols, Pip's included, and the labels were restored — by Pip, under supervision.",
+    hints: [
+      "Nothing is broken and nothing is stolen. Look at what was rearranged: labels and pages.",
+      "Fresh paper, tacky glue, green ink. Who was alone with the bells — and whose ink is green?",
+      "Read the programme. If the finale fails, whose song takes its place?",
+    ],
+  },
 ];
 
 export function getCase(idOrIndex) {

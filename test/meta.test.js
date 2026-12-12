@@ -13,6 +13,7 @@ const CASE_META = {
   "stolen-presents": { n: "Case I · The Stolen Presents", clues: 5 },
   "missing-star": { n: "Case II · The Missing Star", clues: 4 },
   "sabotaged-sleigh": { n: "Case III · The Sabotaged Sleigh", clues: 4 },
+  "carol-catastrophe": { n: "Case IV · The Carol Catastrophe", clues: 5 },
 };
 const ctx = vm.createContext({ CASE_META, console });
 vm.runInContext(src + "\n;globalThis.__meta={ACHIEVEMENTS,sanitizeMeta,starRating,cleanName,shareCaption,evaluateAchievements};", ctx);
@@ -55,10 +56,15 @@ test("meta: achievements unlock once, no farming by re-solving", () => {
   // Re-solving same case: nothing new.
   meta.solves["stolen-presents"] = 50;
   assert.equal(M.evaluateAchievements(meta, result()).length, 0);
-  // Comeback + triple on the third distinct case.
+  // Third distinct case no longer completes the set (four cases now).
   meta.solves["missing-star"] = 1; meta.solves["sabotaged-sleigh"] = 1;
   const fresh2 = M.evaluateAchievements(meta, result({ caseId: "sabotaged-sleigh", accusationsLeft: 1, hints: 2, clues: 2, statements: 1, durationMs: 999999 }));
-  assert.deepEqual([...fresh2].sort(), ["comeback", "triple"]);
+  assert.deepEqual([...fresh2].sort(), ["comeback"]);
+  // Fourth case: Saviour (all four) + Encore unlock together, once.
+  meta.solves["carol-catastrophe"] = 1;
+  const fresh3 = M.evaluateAchievements(meta, result({ caseId: "carol-catastrophe", accusationsLeft: 1, hints: 2, clues: 2, statements: 1, durationMs: 999999 }));
+  assert.deepEqual([...fresh3].sort(), ["encore", "triple"]);
+  assert.equal(M.evaluateAchievements(meta, result({ caseId: "carol-catastrophe" })).length, 0);
 });
 
 test("meta: star rating boundaries", () => {
@@ -88,4 +94,22 @@ test("page html contains no raw control characters (template-escape guard)", () 
   assert.equal(bad.length, 0, "control chars break browser regex parsing");
   assert.ok(PAGE_HTML.includes('id="achGrid"') && PAGE_HTML.includes('id="shareCanvas"'));
   assert.ok(PAGE_HTML.includes('rel="manifest"') && PAGE_HTML.includes('og:image'));
+});
+
+test("meta: pre-Case-4 saves migrate without losing unlocks", () => {
+  const old = M.sanitizeMeta({
+    v: 1,
+    unlocked: { triple: 1700000000000, "first-solve": 1700000000000 },
+    best: { "stolen-presents": 175, "missing-star": 160, "sabotaged-sleigh": 150 },
+    solves: { "stolen-presents": 2, "missing-star": 1, "sabotaged-sleigh": 1 },
+    lastResult: { caseId: "sabotaged-sleigh", score: 150, clues: 4, cluesTotal: 4, hints: 0, accusationsLeft: 3, at: 1700000000000 },
+  });
+  assert.ok(old.unlocked.triple > 0, "earned Saviour is kept");
+  assert.equal(old.best["carol-catastrophe"], undefined);
+  assert.equal(old.lastResult.caseId, "sabotaged-sleigh");
+  // Case 4 result is accepted and caption names it.
+  const cap = M.shareCaption(result({ caseId: "carol-catastrophe" }), "王哥");
+  assert.match(cap, /Case IV · The Carol Catastrophe/);
+  const m2 = M.sanitizeMeta({ lastResult: { caseId: "carol-catastrophe", score: 180, clues: 5, cluesTotal: 5 } });
+  assert.equal(m2.lastResult.caseId, "carol-catastrophe");
 });

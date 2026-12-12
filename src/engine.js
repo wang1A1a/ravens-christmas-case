@@ -115,7 +115,7 @@ export function reply(prevState, rawText, now = Date.now()) {
 
   if (has(text, ["help", "rules"]) || (has(text, ["how", "play"]) && state.phase === "lobby")) {
     return done(
-      "🦉 Raven's Christmas Case — a mystery you solve by texting.\n\nText START to open Case 1, or CASES to see all three cases. In a case: ASK <suspect> about <topic>, EXAMINE <place>, CASE FILE, HINT, ACCUSE <suspect>. No app, no signup — just text."
+      "🦉 Raven's Christmas Case — a mystery you solve by texting.\n\nText START to open Case 1, or CASES to see all four cases. In a case: ASK <suspect> about <topic>, EXAMINE <place>, CASE FILE, HINT, ACCUSE <suspect>. No app, no signup — just text."
     );
   }
   if (has(text, ["cases", "list"])) {
@@ -134,10 +134,10 @@ export function reply(prevState, rawText, now = Date.now()) {
 
   // Start / pick a case
   const caseNum = text.match(/\bcase\s*(\d+)\b/);
-  if (caseNum && !["1", "2", "3"].includes(caseNum[1])) {
+  if (caseNum && (Number(caseNum[1]) < 1 || Number(caseNum[1]) > CASES.length)) {
     return done("That case doesn't exist. Text CASES to see the list.");
   }
-  const caseMatch = text.match(/\bcase\s*([123])\b/);
+  const caseMatch = text.match(/\bcase\s*(\d+)\b/);
   if (has(text, ["start", "begin"]) || caseMatch) {
     const idx = caseMatch ? Number(caseMatch[1]) - 1 : 0;
     const c = getCase(idx);
@@ -154,7 +154,7 @@ export function reply(prevState, rawText, now = Date.now()) {
   }
 
   if (state.phase === "lobby") {
-    return done("🦉 Raven is waiting. Text START to open Case 1, CASES to see all three, or HELP.");
+    return done("🦉 Raven is waiting. Text START to open Case 1, CASES to see all four, or HELP.");
   }
   const c = getCase(state.caseId);
   if (!c) return done("This case file is missing. Text RESTART.");
