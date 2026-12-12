@@ -847,7 +847,7 @@ function applyLang(lang){
  const dict=I18N[lang]||{};
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- for(const node of nodes){
+ for(const node of nodes){if(node.parentElement&&node.parentElement.closest('h1'))continue;
    if(!originals.has(node))originals.set(node,node.nodeValue);
    const orig=originals.get(node);const key=orig.trim();
    if(dict[key])node.nodeValue=orig.replace(key,dict[key]);else node.nodeValue=orig;
