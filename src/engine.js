@@ -24,18 +24,56 @@ export function newState() {
   };
 }
 
-const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const ZH_ALIASES = [["开始", " start "], ["帮助", " help "], ["案件", " cases "], ["提示", " hint "], ["重开", " restart "], ["指认", " accuse "], ["盘问", " ask "], ["搜查", " examine "]];
+const norm = (s) => {
+  let t = String(s || "").toLowerCase();
+  for (const [zh, en] of ZH_ALIASES) t = t.split(zh).join(en);
+  return t.replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+};
 const has = (text, words) => words.some((w) => new RegExp(`\\b${w}\\b`).test(text));
+// Whole-word/phrase match: "snow" must not match "snowman", "cut" not "cute".
+const keyIn = (text, key) => new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(text);
 
 function suspectByName(caseData, text) {
-  return caseData.suspects.find((s) => has(text, [s.id, s.name.toLowerCase()])) || null;
+  // Earliest mention wins: "ask Rudy about Pip" interrogates Rudy, not Pip.
+  let best = null, bestAt = Infinity;
+  for (const s of caseData.suspects) {
+    const m = text.match(new RegExp(`\\b(${s.id}|${s.name.toLowerCase()})\\b`));
+    if (m && m.index < bestAt) { best = s; bestAt = m.index; }
+  }
+  return best;
 }
 function locationByText(caseData, text) {
-  return (
-    caseData.locations.find((l) => l.keys.some((k) => text.includes(k))) ||
-    caseData.locations.find((l) => has(text, [l.id])) ||
-    null
-  );
+  let best = null, bestAt = Infinity;
+  for (const l of caseData.locations) {
+    for (const k of [...l.keys, l.id]) {
+      const m = text.match(new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`));
+      if (m && m.index < bestAt) { best = l; bestAt = m.index; }
+    }
+  }
+  return best;
+}
+
+// Repair any state that arrives damaged (old saves, tampered localStorage,
+// partial API payloads) instead of crashing on it.
+export function sanitizeState(prev) {
+  const base = newState();
+  if (!prev || typeof prev !== "object" || Array.isArray(prev)) return base;
+  const c = getCase(prev.caseId);
+  const phases = ["lobby", "playing", "solved", "failed"];
+  base.phase = phases.includes(prev.phase) && (prev.phase === "lobby" || c) ? prev.phase : "lobby";
+  base.caseId = base.phase === "lobby" ? null : c.id;
+  const num = (v, d) => (Number.isFinite(v) ? v : d);
+  base.score = Math.max(-100, Math.min(300, Math.round(num(prev.score, SCORE.start))));
+  const cleanIds = (v, allowed) => (Array.isArray(v) ? [...new Set(v.filter((id) => allowed.includes(id)))] : []);
+  base.cluesFound = c ? cleanIds(prev.cluesFound, c.locations.map((l) => l.id)) : [];
+  base.statementsHeard = c ? cleanIds(prev.statementsHeard, c.suspects.map((x) => x.id)) : [];
+  base.solvedCases = cleanIds(prev.solvedCases, CASES.map((x) => x.id));
+  base.hintsUsed = Math.max(0, Math.min(c ? c.hints.length : 3, Math.floor(num(prev.hintsUsed, 0))));
+  base.accusationsLeft = Math.max(0, Math.min(3, Math.floor(num(prev.accusationsLeft, 3))));
+  base.turns = Math.max(0, Math.floor(num(prev.turns, 0)));
+  base.startedAt = Number.isFinite(prev.startedAt) ? prev.startedAt : null;
+  return base;
 }
 
 function briefing(c) {
@@ -54,28 +92,28 @@ function caseFile(state, c) {
   const lines = [`🗂 Case file — ${c.title}`, `Score: ${state.score} · Accusations left: ${state.accusationsLeft}`];
   lines.push(
     state.statementsHeard.length
-      ? "Statements heard: " + state.statementsHeard.map((id) => c.suspects.find((s) => s.id === id).name).join(", ")
+      ? "Statements heard: " + state.statementsHeard.map((id) => c.suspects.find((s) => s.id === id)?.name).filter(Boolean).join(", ")
       : "Statements heard: none yet — ASK a suspect."
   );
   if (state.cluesFound.length) {
     lines.push("Clues:");
     for (const id of state.cluesFound) {
       const loc = c.locations.find((l) => l.id === id);
-      lines.push(`• ${loc.name}: ${loc.clue}`);
+      if (loc) lines.push(`• ${loc.name}: ${loc.clue}`);
     }
   } else lines.push("Clues: none yet — EXAMINE a place.");
   return lines.join("\n");
 }
 
 export function reply(prevState, rawText, now = Date.now()) {
-  const state = JSON.parse(JSON.stringify(prevState || newState()));
+  const state = sanitizeState(prevState);
   const text = norm(rawText);
   state.turns += 1;
   const done = (replyText, event = "message") => ({ state, reply: replyText, event });
 
   if (!text) return done("Say START to open a case, or HELP for how to play.");
 
-  if (has(text, ["help", "how", "rules", "play"]) && state.phase === "lobby") {
+  if (has(text, ["help", "rules"]) || (has(text, ["how", "play"]) && state.phase === "lobby")) {
     return done(
       "🦉 Raven's Christmas Case — a mystery you solve by texting.\n\nText START to open Case 1, or CASES to see all three cases. In a case: ASK <suspect> about <topic>, EXAMINE <place>, CASE FILE, HINT, ACCUSE <suspect>. No app, no signup — just text."
     );
@@ -95,6 +133,10 @@ export function reply(prevState, rawText, now = Date.now()) {
   }
 
   // Start / pick a case
+  const caseNum = text.match(/\bcase\s*(\d+)\b/);
+  if (caseNum && !["1", "2", "3"].includes(caseNum[1])) {
+    return done("That case doesn't exist. Text CASES to see the list.");
+  }
   const caseMatch = text.match(/\bcase\s*([123])\b/);
   if (has(text, ["start", "begin"]) || caseMatch) {
     const idx = caseMatch ? Number(caseMatch[1]) - 1 : 0;
@@ -130,7 +172,10 @@ export function reply(prevState, rawText, now = Date.now()) {
   }
 
   if (has(text, ["hint"])) {
-    const hint = c.hints[Math.min(state.hintsUsed, c.hints.length - 1)];
+    if (state.hintsUsed >= c.hints.length) {
+      return done(`💡 Raven shakes her head: no more hints for this case, detective. The evidence is all here. (Score: ${state.score})`, "hint");
+    }
+    const hint = c.hints[state.hintsUsed];
     state.hintsUsed += 1;
     state.score += SCORE.hint;
     return done(`💡 Raven whispers: ${hint}\n(Score: ${state.score})`, "hint");
@@ -183,7 +228,7 @@ export function reply(prevState, rawText, now = Date.now()) {
   const suspect = suspectByName(c, text);
   if (suspect) {
     const firstTime = !state.statementsHeard.includes(suspect.id);
-    const fact = suspect.facts.find((f) => f.keys.some((k) => text.includes(k)));
+    const fact = suspect.facts.find((f) => f.keys.some((k) => keyIn(text, k)));
     if (firstTime) {
       state.statementsHeard.push(suspect.id);
       state.score += SCORE.statement;
@@ -211,8 +256,9 @@ export function reply(prevState, rawText, now = Date.now()) {
 
 // Facts the LLM layer is allowed to use for free-form interrogation of one
 // suspect. Anything outside this list must be answered "not established".
-export function establishedFacts(state) {
-  const c = getCase(state?.caseId);
+export function establishedFacts(rawState) {
+  const state = sanitizeState(rawState);
+  const c = getCase(state.caseId);
   if (!c) return null;
   return {
     caseTitle: c.title,

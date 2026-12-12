@@ -40,7 +40,9 @@ html = html.replace(
   "typing.remove();state=d.state;try{localStorage.setItem('raven-state',JSON.stringify(state));}catch(e){}add(d.reply,'agent');updateHud(state);"
 );
 // Inject engine before the page script.
-html = html.replace("<script>\n(function(){if(matchMedia", engineScript + "<script>\n(function(){if(matchMedia");
+// Function replacer: engine source contains "$&" which String.replace
+// would otherwise expand into the matched text and corrupt the script.
+html = html.replace("<script>\n(function(){if(matchMedia", () => engineScript + "<script>\n(function(){if(matchMedia");
 if (!html.includes("window.RavenEngine")) throw new Error("engine injection failed");
 if (html.includes("/api/chat") || html.includes("__LINQ")) throw new Error("static html still has server dependency/placeholder");
 

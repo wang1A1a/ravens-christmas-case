@@ -76,7 +76,7 @@ h2{font-family:var(--serif);font-size:clamp(36px,5.4vw,58px);line-height:1.04;le
 .suspect p{color:var(--muted);font-size:15px;margin:0 0 20px}
 .suspect .ask{font-size:14px;font-weight:700;color:#fff;background:rgba(192,39,61,.9);padding:9px 17px;border-radius:999px;display:inline-block}
 /* play */
-.play-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:54px;align-items:start}
+.play-grid>*{min-width:0}.chat{min-width:0}.play-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:54px;align-items:start}
 .play-side{position:sticky;top:110px}
 .hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
 .hud div{background:rgba(253,248,236,.05);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -90,7 +90,7 @@ h2{font-family:var(--serif);font-size:clamp(36px,5.4vw,58px);line-height:1.04;le
 .chat-head span{color:var(--muted);font-size:12px;margin-left:auto}
 #soundBtn{background:rgba(253,248,236,.08);color:var(--ink);border:1px solid rgba(246,212,136,.4);border-radius:999px;padding:7px 13px;cursor:pointer;font-family:var(--sans);font-size:13px}
 #log{height:420px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
-.msg{max-width:84%;padding:12px 16px;border-radius:18px;white-space:pre-wrap;line-height:1.55;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.3);animation:pop .38s cubic-bezier(.2,1.4,.4,1)}
+.msg{max-width:84%;overflow-wrap:anywhere;padding:12px 16px;border-radius:18px;white-space:pre-wrap;line-height:1.55;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.3);animation:pop .38s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 .agent{background:linear-gradient(160deg,#fffaf0,#f3e3bd);color:#2b2118;align-self:flex-start;border-bottom-left-radius:6px}
 .user{background:linear-gradient(160deg,#2e7d4f,#1b4d33);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
@@ -101,7 +101,7 @@ h2{font-family:var(--serif);font-size:clamp(36px,5.4vw,58px);line-height:1.04;le
 .chip{background:rgba(253,248,236,.07);color:var(--ink);border:1px solid rgba(246,212,136,.4);padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13.5px;font-family:var(--sans)}
 .chip:hover{background:rgba(192,39,61,.6)}
 .row{display:flex;gap:10px;margin-top:14px}
-input{flex:1;padding:15px 17px;border-radius:14px;border:1px solid rgba(246,212,136,.4);background:#140c07;color:var(--ink);font-size:16px;font-family:var(--sans)}
+input{flex:1;min-width:0;padding:15px 17px;border-radius:14px;border:1px solid rgba(246,212,136,.4);background:#140c07;color:var(--ink);font-size:16px;font-family:var(--sans)}
 /* final */
 .final{margin:130px 0 0;padding:86px 28px;text-align:center;background:radial-gradient(700px 320px at 50% 0%,rgba(192,39,61,.28),transparent 70%),linear-gradient(180deg,transparent,#0a1f16);border-top:1px solid var(--line)}
 .final h2{max-width:16ch;margin:0 auto}
@@ -183,7 +183,7 @@ html{scroll-padding-top:92px}
 .step p{font-family:var(--serif);font-size:16px;color:#c3cfdf}
 .case{border-radius:6px;padding:0;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
 .case-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(1.05)}
-.case>*{position:relative;z-index:2}
+.case>*{position:relative;z-index:2}.case>img.case-bg{position:absolute;inset:0;z-index:0}
 .case .roman{font-style:italic;font-size:24px;letter-spacing:.08em;padding:26px 28px 0}
 .case .icon{display:none}
 .case h3{padding:4px 28px 0;font-size:30px;font-weight:600;text-shadow:0 2px 16px rgba(0,0,0,.7)}
@@ -200,11 +200,50 @@ html{scroll-padding-top:92px}
 .msg{border-radius:12px}
 .agent{font-family:var(--serif);font-size:16.5px}
 .chip{border-radius:999px}
-@media(max-width:700px){.countdown{flex-wrap:wrap}.countdown>div{flex:1 1 22%;gap:6px}.countdown .cd-label{flex:1 1 100%;margin-bottom:10px}.countdown div b{font-size:26px}.lede{border-left:0;padding-left:0}}
+@media(max-width:700px){.nav-in .btn{display:none}.logo{letter-spacing:.18em}.lang-wrap select{padding:7px 8px}.countdown{flex-wrap:wrap}.countdown>div{flex:1 1 22%;gap:6px}.countdown .cd-label{flex:1 1 100%;margin-bottom:10px}.countdown div b{font-size:26px}.lede{border-left:0;padding-left:0}}
+.lang-wrap{display:flex;align-items:center;gap:6px;color:var(--gold2);font-size:14px}.lang-wrap select{background:rgba(5,12,24,.72);color:#f7f1e3;border:1px solid rgba(227,201,143,.45);border-radius:999px;padding:8px 10px;font-family:var(--sans);font-size:13px;cursor:pointer}
+
+/* ===== transitions layer ===== */
+main{transition:opacity .32s ease}
+body.lang-fade main{opacity:.25}
+.nav-links a{position:relative;padding-bottom:3px}
+.nav-links a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold2);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav-links a:hover:after{transform:scaleX(1)}
+.sec-head{position:relative}
+.sec-head:after{content:"";position:absolute;left:0;bottom:-26px;height:1px;width:120px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .25s}
+.sec-head.in:after{transform:scaleX(1)}
+.chip{transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.chip:hover{transform:translateY(-2px)}
+.chip:active{transform:translateY(0) scale(.97)}
+.suspect .ask{transition:transform .25s ease,background .25s ease}
+.suspect:hover .ask{transform:scale(1.05)}
+.suspect.done img{filter:saturate(1.12) brightness(1.03)}
+.suspect.just-heard{animation:heardPulse 1.1s ease}
+@keyframes heardPulse{0%{box-shadow:0 0 0 0 rgba(126,226,168,.0)}35%{box-shadow:0 0 0 3px rgba(126,226,168,.75),0 18px 44px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(126,226,168,0)}}
+.agent{animation:msgInL .42s cubic-bezier(.2,.9,.3,1)}
+.user{animation:msgInR .42s cubic-bezier(.2,.9,.3,1)}
+@keyframes msgInL{from{opacity:0;transform:translateX(-16px) translateY(6px)}to{opacity:1;transform:none}}
+@keyframes msgInR{from{opacity:0;transform:translateX(16px) translateY(6px)}to{opacity:1;transform:none}}
+#finale{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:28px;opacity:0;pointer-events:none;transition:opacity .7s ease}
+#finale.show{opacity:1;pointer-events:auto}
+#finale.solved{background:radial-gradient(720px 460px at 50% 42%,rgba(233,188,92,.34),rgba(7,18,34,.88) 68%)}
+#finale.failed{background:radial-gradient(720px 460px at 50% 42%,rgba(90,110,140,.28),rgba(4,8,16,.93) 70%)}
+#finale .big{font-family:var(--serif);font-size:clamp(40px,7vw,76px);font-weight:900;color:#fbf6ea;text-shadow:0 6px 44px rgba(0,0,0,.65);transform:translateY(18px);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#finale.show .big{transform:none}
+#finale .sub{color:var(--gold2);letter-spacing:.26em;text-transform:uppercase;font-size:12px}
+#finale .hintline{color:#d8e0ec;font-family:var(--serif);font-size:17px}
+#caseVeil{position:fixed;inset:0;z-index:59;display:flex;align-items:center;justify-content:center;background:radial-gradient(640px 420px at 50% 46%,rgba(201,164,92,.2),rgba(5,12,24,.92) 72%);opacity:0;pointer-events:none;transition:opacity .45s ease}
+#caseVeil.show{opacity:1}
+#caseVeil span{font-family:var(--serif);font-style:italic;font-size:clamp(28px,5vw,52px);color:#f7f1e3;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+body.wrong-flash:after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;box-shadow:inset 0 0 120px rgba(185,44,64,.55);animation:wrongFade .8s ease forwards}
+@keyframes wrongFade{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#finale,#caseVeil{transition:none}main{transition:none}}
 </style></head><body>
-<canvas id="snow"></canvas><div id="lens" aria-hidden="true"></div>
+<canvas id="snow"></canvas><div id="finale" role="status"><div class="sub" id="finale-sub"></div><div class="big" id="finale-big"></div><div class="hintline" id="finale-hint"></div></div><div id="caseVeil" aria-hidden="true"><span id="caseVeilText"></span></div><div id="lens" aria-hidden="true"></div>
 <nav><div class="nav-in"><a class="logo" href="#top">✦ RAVEN <em>&amp; CO.</em></a>
 <div class="nav-links"><a href="#how">The Case</a><a href="#cases">Case Files</a><a href="#suspects">Suspects</a><a href="#play">Play</a></div>
+<label class="lang-wrap"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Language">
+<option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
 <a class="btn small outline" href="#play">Play the game</a></div></nav>
 
 <header class="hero" id="top">
@@ -235,9 +274,9 @@ html{scroll-padding-top:92px}
 <div class="sec-head reveal"><div><p class="eyebrow">The case files</p><h2>Three Christmas cases</h2></div>
 <p class="lede">Every case is a sealed Christmas mystery: three suspects, one liar, and a trail of clues in the snow. Click a case to open it.</p></div>
 <div class="cases reveal">
-<article class="case" data-case="1"><img class="case-bg" alt="" style="object-position:90% 42%"><img class="case-bg" alt="" style="object-position:62% 18%"><img class="case-bg" alt="" style="object-position:78% 72%"><div class="roman">CASE I</div><div class="icon" aria-hidden="true">✦</div><h3>The Stolen Presents</h3><p>Twelve presents gone from a locked vault on Christmas Eve. Sleigh bells at midnight. A red glow over the rooftops.</p><span class="shine"></span><span class="open">Open this case</span></article>
-<article class="case" data-case="2"><div class="roman">CASE II</div><div class="icon" aria-hidden="true">✦</div><h3>The Missing Star</h3><p>The great star vanished from a forty-foot tree during the carol concert. Unmarked snow below.</p><span class="shine"></span><span class="open">Open this case</span></article>
-<article class="case" data-case="3"><div class="roman">CASE III</div><div class="icon" aria-hidden="true">✦</div><h3>The Sabotaged Sleigh</h3><p>Cut straps, a spinning compass, salt in the cocoa — one hour before takeoff.</p><span class="shine"></span><span class="open">Open this case</span></article>
+<article class="case" data-case="1"><img class="case-bg" alt="" style="object-position:78% 72%"><div class="roman">CASE I</div><div class="icon" aria-hidden="true">✦</div><h3>The Stolen Presents</h3><p>Twelve presents gone from a locked vault on Christmas Eve. Sleigh bells at midnight. A red glow over the rooftops.</p><span class="shine"></span><span class="open">Open this case</span></article>
+<article class="case" data-case="2"><img class="case-bg" alt="" style="object-position:62% 18%"><div class="roman">CASE II</div><div class="icon" aria-hidden="true">✦</div><h3>The Missing Star</h3><p>The great star vanished from a forty-foot tree during the carol concert. Unmarked snow below.</p><span class="shine"></span><span class="open">Open this case</span></article>
+<article class="case" data-case="3"><img class="case-bg" alt="" style="object-position:90% 42%"><div class="roman">CASE III</div><div class="icon" aria-hidden="true">✦</div><h3>The Sabotaged Sleigh</h3><p>Cut straps, a spinning compass, salt in the cocoa — one hour before takeoff.</p><span class="shine"></span><span class="open">Open this case</span></article>
 </div></section>
 
 <section id="suspects">
@@ -293,24 +332,47 @@ function burst(x,y,n){const icons=['✨','⭐','❄️','🎁','🔔'];for(let i
 addEventListener('click',e=>{if(e.target.closest('.btn,.case,.suspect,.chip'))burst(e.clientX,e.clientY,7);});
 function animateNum(el,to){const from=parseInt(el.textContent)||0,t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/650);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);})(t0);}
 const CASE_META={'stolen-presents':{n:'Case I · The Stolen Presents',clues:5},'missing-star':{n:'Case II · The Missing Star',clues:4},'sabotaged-sleigh':{n:'Case III · The Sabotaged Sleigh',clues:4}};
-function updateHud(st){if(!st)return;animateNum(document.getElementById('hud-score'),st.score??100);const clues=(st.cluesFound||[]).length;const meta=CASE_META[st.caseId];document.getElementById('hud-clues').textContent=meta?clues+' / '+meta.clues:clues;document.getElementById('hud-bar').style.width=Math.min(100,clues/(meta?meta.clues:5)*100)+'%';document.getElementById('hud-acc').textContent=st.accusationsLeft??3;const solved=(st.solvedCases||[]).length;document.getElementById('hud-solved').textContent='★ '.repeat(solved)+'☆ '.repeat(Math.max(0,3-solved));document.getElementById('hud-case').textContent=meta?meta.n+(st.phase==='solved'?' — solved ✓':st.phase==='failed'?' — trail cold':' — open'):'No case open yet — text START';document.querySelectorAll('.suspect').forEach((el,i)=>{const ids=['pip','rudy','frosty'];el.classList.toggle('done',(st.statementsHeard||[]).includes(ids[i]));});}
-async function sendText(text){if(!text)return;add(text,'user');const typing=document.createElement('div');typing.className='msg agent typing';typing.innerHTML='<i></i><i></i><i></i>';log.appendChild(typing);log.scrollTop=log.scrollHeight;
+function updateHud(st){if(!st)return;animateNum(document.getElementById('hud-score'),st.score??100);const clues=(st.cluesFound||[]).length;const meta=CASE_META[st.caseId];document.getElementById('hud-clues').textContent=meta?clues+' / '+meta.clues:clues;document.getElementById('hud-bar').style.width=Math.min(100,clues/(meta?meta.clues:5)*100)+'%';document.getElementById('hud-acc').textContent=st.accusationsLeft??3;const solved=(st.solvedCases||[]).length;document.getElementById('hud-solved').textContent='★ '.repeat(solved)+'☆ '.repeat(Math.max(0,3-solved));document.getElementById('hud-case').textContent=meta?meta.n+(st.phase==='solved'?' — solved ✓':st.phase==='failed'?' — trail cold':' — open'):'No case open yet — text START';document.querySelectorAll('.suspect').forEach((el,i)=>{const ids=['pip','rudy','frosty'];const heard=(st.statementsHeard||[]).includes(ids[i]);el.classList.toggle('done',heard);if(heard&&!prevHeard.includes(ids[i])){el.classList.remove('just-heard');void el.offsetWidth;el.classList.add('just-heard');}});prevHeard=[...(st.statementsHeard||[])];}
+
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let finaleTimer=null;
+function showFinale(solved){
+ const f=document.getElementById('finale');if(!f)return;
+ f.className=solved?'solved show':'failed show';
+ document.getElementById('finale-sub').textContent=solved?'Case closed':'The trail goes cold';
+ document.getElementById('finale-big').textContent=solved?'🎄 Christmas is saved':'❄️ Case unsolved';
+ document.getElementById('finale-hint').textContent=solved?'Text CASES for the next case.':'Text START to try again.';
+ clearTimeout(finaleTimer);finaleTimer=setTimeout(()=>{f.classList.remove('show');},reducedMotion?900:2800);
+}
+document.getElementById('finale').addEventListener('click',function(){this.classList.remove('show');});
+function caseVeil(title){
+ if(reducedMotion)return;
+ const v=document.getElementById('caseVeil');document.getElementById('caseVeilText').textContent=title;
+ v.classList.add('show');setTimeout(()=>v.classList.remove('show'),720);
+}
+let prevHeard=[];
+let sendChain=Promise.resolve();
+function sendText(text){sendChain=sendChain.then(()=>sendTextNow(text)).catch(()=>{});return sendChain;}
+async function sendTextNow(text){if(!text)return;add(text,'user');const typing=document.createElement('div');typing.className='msg agent typing';typing.innerHTML='<i></i><i></i><i></i>';log.appendChild(typing);log.scrollTop=log.scrollHeight;
  try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,state})});const d=await r.json();await new Promise(res=>setTimeout(res,500));typing.remove();state=d.state;add(d.reply,'agent');updateHud(state);
  if(d.event==='clue'){bell([1568,2093]);floatScore('+10');}
  if(['statement','fact'].includes(d.event)){bell([1318,1760]);floatScore('+5');}
  if(d.event==='hint')floatScore('-5',true);
  if(d.event==='case_started'){bell([1046,1318,1568]);const ch=document.querySelector('.chat');ch.classList.remove('glow');void ch.offsetWidth;ch.classList.add('glow');}
  if(String(d.reply).startsWith('🎄 Correct')){floatScore('+50');bell([1046,1318,1568,2093,2637]);const r2=log.getBoundingClientRect();burst(r2.left+r2.width/2,r2.top+130,56);}
+ if(d.event==='solved')showFinale(true);
+ if(d.event==='failed')showFinale(false);
+ if(d.event==='wrong_accusation'){document.body.classList.remove('wrong-flash');void document.body.offsetWidth;document.body.classList.add('wrong-flash');setTimeout(()=>document.body.classList.remove('wrong-flash'),850);}
  if(String(d.reply).startsWith('❌')){floatScore('-20',true);log.classList.remove('shake');void log.offsetWidth;log.classList.add('shake');bell([392,330]);}
  }catch(e){typing.remove();add('Connection hiccup — try again.','agent');}}
 function send(){const text=input.value.trim();if(!text)return;input.value='';sendText(text);}
 document.getElementById('send').onclick=send;
 input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
-document.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>{document.getElementById('play').scrollIntoView({behavior:'smooth'});setTimeout(()=>sendText('CASE '+el.dataset.case),500);});
-document.querySelectorAll('[data-ask]').forEach(el=>el.onclick=()=>{document.getElementById('play').scrollIntoView({behavior:'smooth'});setTimeout(()=>sendText(el.dataset.ask),500);});
+document.querySelectorAll('[data-case]').forEach(el=>el.onclick=()=>{const t=el.querySelector('h3');caseVeil(t?t.textContent:'Case '+el.dataset.case);document.getElementById('play').scrollIntoView({behavior:reducedMotion?'auto':'smooth'});setTimeout(()=>sendText('CASE '+el.dataset.case),reducedMotion?60:560);});
+document.querySelectorAll('[data-ask]').forEach(el=>el.onclick=()=>{document.getElementById('play').scrollIntoView({behavior:reducedMotion?'auto':'smooth'});setTimeout(()=>sendText(el.dataset.ask),reducedMotion?60:500);});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-(function countdown(){const now=new Date();let target=new Date(now.getFullYear(),11,25);if(now>target)target=new Date(now.getFullYear()+1,11,25);const diff=Math.max(0,target-now);const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,'0');};set('cd-d',Math.floor(diff/864e5));set('cd-h',Math.floor(diff/36e5)%24);set('cd-m',Math.floor(diff/6e4)%60);set('cd-s',Math.floor(diff/1e3)%60);setTimeout(countdown,1000);})();
+(function countdown(){const now=new Date();let target=new Date(now.getFullYear(),11,25);if(now>=new Date(now.getFullYear(),11,26))target=new Date(now.getFullYear()+1,11,25);const diff=Math.max(0,target-now);const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,'0');};set('cd-d',Math.floor(diff/864e5));set('cd-h',Math.floor(diff/36e5)%24);set('cd-m',Math.floor(diff/6e4)%60);set('cd-s',Math.floor(diff/1e3)%60);setTimeout(countdown,1000);})();
 
 // motion: hero parallax + magnifier lens + countdown tick
 const heroArt=document.querySelector('.hero-art');document.querySelectorAll('.case-bg').forEach(img=>img.src=heroArt.src);
@@ -325,5 +387,29 @@ document.querySelectorAll('.case').forEach(card=>{
  card.addEventListener('click',()=>{card.classList.remove('stamped');void card.offsetWidth;card.classList.add('stamped');bell([880,1318]);});
 });
 function floatScore(text,minus){const host=document.querySelector('.hud div');if(!host)return;const el=document.createElement('span');el.className='float-score'+(minus?' minus':'');el.textContent=text;host.appendChild(el);setTimeout(()=>el.remove(),1300);const b=document.getElementById('hud-score');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
+
+// i18n: UI language selector (game commands stay in English for the engine)
+const I18N={"zh": {"The Case": "案件", "Case Files": "案件档案", "Suspects": "嫌疑人", "Play": "开始玩", "Play the game": "开始游戏", "A Christmas mystery game": "一款圣诞推理游戏", "Twelve presents are missing. Three suspects are lying — well, one of them is. Solve it by texting.": "十二件礼物失踪了。三个嫌疑人都在撒谎——好吧，其中一个在撒谎。发短信破案吧。", "Play the case": "开始破案", "▶  See the cases": "▶  查看案件", "No app. No signup. One text away.": "不用装 App，不用注册，一条短信就够。", "Christmas": "圣诞", "arrives in": "还有", "Days": "天", "Hours": "小时", "Minutes": "分钟", "Seconds": "秒", "How to play": "玩法", "One text.": "一条短信。", "One Christmas mystery.": "一个圣诞谜案。", "Text Raven, interrogate the suspects, search the scene, and accuse the culprit before Christmas is ruined. The web demo below runs the identical engine as the text version.": "给 Raven 发短信，盘问嫌疑人，搜查现场，在圣诞被毁掉之前指认凶手。下面的网页 demo 和短信版是同一个引擎。", "Text START": "发送 START", "Raven briefs you on the case in a single message.": "Raven 一条消息讲清案情。", "Interrogate": "盘问", "Ask Pip, Rudy and Frosty anything. Raven only states established facts.": "随便问 Pip、Rudy 和 Frosty。Raven 只说已确立的事实。", "Examine": "搜查", "Search the vault, the stable, the workshop. Every clue is worth points.": "搜查金库、马厩和工坊。每条线索都得分。", "Accuse": "指认", "Three tries. Wrong accusations cost you. Solve all three cases.": "三次机会，指错扣分。破掉全部三案。", "The case files": "案件档案", "Three Christmas cases": "三个圣诞案件", "Every case is a sealed Christmas mystery: three suspects, one liar, and a trail of clues in the snow. Click a case to open it.": "每案都是一个封闭的圣诞谜案：三个嫌疑人，一个说谎者，雪地里一串线索。点开任意一案。", "CASE I": "案件一", "CASE II": "案件二", "CASE III": "案件三", "The Stolen Presents": "被盗的礼物", "Twelve presents gone from a locked vault on Christmas Eve. Sleigh bells at midnight. A red glow over the rooftops.": "圣诞夜，十二件礼物从上锁的金库消失。午夜的雪橇铃声，屋顶上的红光。", "The Missing Star": "消失的星星", "The great star vanished from a forty-foot tree during the carol concert. Unmarked snow below.": "颂歌音乐会上，巨型圣诞树顶的星星消失了。树下雪地没有脚印。", "The Sabotaged Sleigh": "被破坏的雪橇", "Cut straps, a spinning compass, salt in the cocoa — one hour before takeoff.": "割断的皮带、乱转的指南针、可可里的盐——起飞前一小时。", "Open this case": "打开此案", "Meet the suspects": "认识嫌疑人", "Three suspects.": "三个嫌疑人。", "One liar.": "一个说谎者。", "Tap a suspect to interrogate them in the demo. Watch Rudy's nose — it glows when he is nervous.": "点嫌疑人就在 demo 里盘问他。盯着 Rudy 的鼻子——紧张时它会发光。", "The toy-making elf": "做玩具的精灵", "Peppermint glue on his sleeves, a finished wooden train, and a vault key that never left his belt.": "袖子上有薄荷胶水，一列做好的木头火车，还有从不离身的金库钥匙。", "Interrogate Pip": "盘问 Pip", "The young reindeer": "年轻的驯鹿", "Claims he slept all night in the stable. His harness key opens more than the feed store.": "声称整晚睡在马厩。他的挽具钥匙能开的可不只是饲料房。", "Interrogate Rudy": "盘问 Rudy", "The snowman": "雪人", "No legs, stick arms, excellent posture — and he saw a red glow over the rooftops at midnight.": "没有腿，树枝手臂，站姿极佳——午夜他看见屋顶上有红光。", "Interrogate Frosty": "盘问 Frosty", "Play now": "现在就玩", "Text Raven.": "给 Raven 发短信。", "Save Christmas.": "拯救圣诞。", "Score": "分数", "Clues found": "已找到线索", "Accusations left": "剩余指认次数", "Cases solved": "已破案件", "Merry Christmas": "圣诞快乐", "The presents won't find themselves.": "礼物不会自己找回来。", "▶ Open Case 1": "▶ 打开案件一"}, "ja": {"The Case": "事件", "Case Files": "事件ファイル", "Suspects": "容疑者", "Play": "プレイ", "Play the game": "ゲームを始める", "A Christmas mystery game": "クリスマス推理ゲーム", "Play the case": "事件を解く", "Days": "日", "Hours": "時間", "Minutes": "分", "Seconds": "秒", "How to play": "遊び方", "Interrogate": "尋問", "Examine": "調べる", "Accuse": "告発", "Three Christmas cases": "3つのクリスマス事件", "Open this case": "この事件を開く", "Play now": "今すぐプレイ", "Score": "スコア", "Merry Christmas": "メリークリスマス"}, "ko": {"The Case": "사건", "Case Files": "사건 파일", "Suspects": "용의자", "Play": "플레이", "Play the game": "게임 시작", "A Christmas mystery game": "크리스마스 추리 게임", "Play the case": "사건 풀기", "Days": "일", "Hours": "시간", "Minutes": "분", "Seconds": "초", "How to play": "플레이 방법", "Interrogate": "심문", "Examine": "조사", "Accuse": "지목", "Three Christmas cases": "세 가지 크리스마스 사건", "Open this case": "이 사건 열기", "Play now": "지금 플레이", "Score": "점수", "Merry Christmas": "메리 크리스마스"}, "es": {"The Case": "El caso", "Case Files": "Expedientes", "Suspects": "Sospechosos", "Play": "Jugar", "Play the game": "Jugar", "A Christmas mystery game": "Un misterio navideño", "Play the case": "Resolver el caso", "Days": "Días", "Hours": "Horas", "Minutes": "Minutos", "Seconds": "Segundos", "How to play": "Cómo jugar", "Interrogate": "Interrogar", "Examine": "Examinar", "Accuse": "Acusar", "Three Christmas cases": "Tres casos navideños", "Open this case": "Abrir este caso", "Play now": "Jugar ahora", "Score": "Puntos", "Merry Christmas": "Feliz Navidad"}, "fr": {"The Case": "L'affaire", "Case Files": "Dossiers", "Suspects": "Suspects", "Play": "Jouer", "Play the game": "Jouer", "A Christmas mystery game": "Un mystère de Noël", "Play the case": "Résoudre l'affaire", "Days": "Jours", "Hours": "Heures", "Minutes": "Minutes", "Seconds": "Secondes", "How to play": "Comment jouer", "Interrogate": "Interroger", "Examine": "Examiner", "Accuse": "Accuser", "Three Christmas cases": "Trois affaires de Noël", "Open this case": "Ouvrir cette affaire", "Play now": "Jouer", "Score": "Score", "Merry Christmas": "Joyeux Noël"}, "de": {"The Case": "Der Fall", "Case Files": "Fallakten", "Suspects": "Verdächtige", "Play": "Spielen", "Play the game": "Spiel starten", "A Christmas mystery game": "Ein Weihnachtskrimi", "Play the case": "Fall lösen", "Days": "Tage", "Hours": "Stunden", "Minutes": "Minuten", "Seconds": "Sekunden", "How to play": "So geht's", "Interrogate": "Befragen", "Examine": "Untersuchen", "Accuse": "Anklagen", "Three Christmas cases": "Drei Weihnachtsfälle", "Open this case": "Fall öffnen", "Play now": "Jetzt spielen", "Score": "Punkte", "Merry Christmas": "Frohe Weihnachten"}};
+const originals=new Map();
+function applyLang(lang){
+ document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+ const dict=I18N[lang]||{};
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ for(const node of nodes){if(node.parentElement&&node.parentElement.closest('h1,script,style,#log,select'))continue;
+   if(!originals.has(node))originals.set(node,node.nodeValue);
+   const orig=originals.get(node);const key=orig.trim();
+   if(dict[key])node.nodeValue=orig.replace(key,dict[key]);else node.nodeValue=orig;
+ }
+ try{localStorage.setItem('raven-lang',lang);}catch(e){}
+}
+const langSel=document.getElementById('langSel');
+if(langSel){
+ let saved='en';try{saved=localStorage.getItem('raven-lang')||(navigator.language||'en').slice(0,2);}catch(e){}
+ if(!I18N[saved]&&saved!=='en')saved='en';
+ langSel.value=saved;applyLang(saved);
+ langSel.addEventListener('change',()=>{if(reducedMotion){applyLang(langSel.value);return;}document.body.classList.add('lang-fade');setTimeout(()=>{applyLang(langSel.value);document.body.classList.remove('lang-fade');},180);});
+}
+if(state){prevHeard=[...(state.statementsHeard||[])];updateHud(state);}
 add("Raven here. Twelve presents are missing and Christmas is in trouble. Text START to open Case 1, or CASES to see all three.",'agent');
 </script></body></html>`;
