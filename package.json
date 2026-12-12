@@ -1,0 +1,11 @@
+{
+  "description": "Raven's Christmas Case \u2014 a Christmas mystery you solve by texting. Merry Shipmas 2026, Linq One Text Away.",
+  "name": "ravens-christmas-case",
+  "private": true,
+  "scripts": {
+    "dev": "node src/dev-server.js",
+    "test": "node --test test/engine.test.js test/page.test.js"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
