@@ -8,6 +8,8 @@ test("static build: inlined scripts are syntactically valid and engine works", (
   execFileSync("node", ["scripts/build-static.js"], { cwd: new URL("..", import.meta.url).pathname });
   const html = readFileSync(new URL("../static/index.html", import.meta.url), "utf8");
   assert.ok(!html.includes("/api/chat") && !html.includes("__LINQ"));
+  const counter = '<script src="https://app.merryshipmas.com/u.js" data-project="raven-s-christmas-case-8a83a3" defer></script>';
+  assert.equal(html.split(counter).length - 1, 1, "official Merry Shipmas counter present exactly once");
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   assert.ok(scripts.length >= 2, "engine + page scripts present");
   for (const src of scripts) new vm.Script(src); // throws on syntax error

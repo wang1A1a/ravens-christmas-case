@@ -759,4 +759,4 @@ async function nativeShare(){
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 add("Raven here. Twelve presents are missing and Christmas is in trouble. Text START to open Case 1, or CASES to see all four.",'agent');
-</script></body></html>`;
+</script><script src="https://app.merryshipmas.com/u.js" data-project="raven-s-christmas-case-8a83a3" defer></script></body></html>`;
