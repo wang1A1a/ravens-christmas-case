@@ -19,7 +19,7 @@ let html = PAGE_HTML;
 // Public copy: no unfinished placeholder, no invented number.
 html = html.replace(
   'Text <b>START</b> to Raven at <b>__LINQ_NUMBER__</b>. __LINQ_NOTE__',
-  "The texting edition is opening soon for Merry Shipmas. Until Raven's number goes live, play the full game right here — same cases, same engine, no signup."
+  "Play the full game right here in your browser — four cases, no download, no signup. Type START below, or tap a case above."
 );
 // Local engine instead of /api/chat.
 html = html.replace(

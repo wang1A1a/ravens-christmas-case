@@ -115,7 +115,7 @@ export function reply(prevState, rawText, now = Date.now()) {
 
   if (has(text, ["help", "rules"]) || (has(text, ["how", "play"]) && state.phase === "lobby")) {
     return done(
-      "🦉 Raven's Christmas Case — a mystery you solve by texting.\n\nText START to open Case 1, or CASES to see all four cases. In a case: ASK <suspect> about <topic>, EXAMINE <place>, CASE FILE, HINT, ACCUSE <suspect>. No app, no signup — just text."
+      "🦉 Raven's Christmas Case — a mystery you solve in your browser.\n\nText START to open Case 1, or CASES to see all four cases. In a case: ASK <suspect> about <topic>, EXAMINE <place>, CASE FILE, HINT, ACCUSE <suspect>. No app, no signup — just text."
     );
   }
   if (has(text, ["cases", "list"])) {
